@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Comentários</h2>
+<p>Likes: {{ likes }} — Dislikes: {{ dislikes }}</p>
+<div id="comments-list">
+  {% for c in comments %}
+    <div class="comment-item">
+      <p>{{ c.text }}</p>
+      <small>{{ c.created_at }}</small>
+      <div class="c-actions">
+        <button class="c-like" data-id="{{ c.id }}">👍 {{ c.likes }}</button>
+        <button class="c-dislike" data-id="{{ c.id }}">👎 {{ c.dislikes }}</button>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

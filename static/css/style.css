@@ -1,0 +1,18 @@
+:root{--accent:#0b6efd;--dark:#111;--muted:#666}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;color:var(--dark)}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:12px 28px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.nav-links{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+.nav-actions button{margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);background:transparent}
+.hero{display:flex;gap:24px;padding:48px}
+.hero-right img{max-width:520px;width:100%;height:auto;border-radius:12px}
+.stats{display:flex;gap:12px;padding:24px}
+.card{padding:18px;border-radius:10px;background:#f5f7fb}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center}
+.modal .modal-content{background:#fff;padding:18px;border-radius:10px;width:520px;max-width:94%}
+.modal .modal-content.small{width:320px}
+.modal .modal-close{float:right;border:none;background:transparent;font-size:20px}
+.feedback-floating{position:fixed;left:18px;bottom:18px}
+.feedback-floating button{padding:10px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+textarea{width:100%;min-height:80px}
+.comment-item{border-bottom:1px solid #eee;padding:8px 0}

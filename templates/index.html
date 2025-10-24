@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-left">
+    <h1>Instituto Exemplo</h1>
+    <p>Formação profissional e superior com foco no mercado. Cursos práticos, professores experientes e estrutura moderna.</p>
+    <ul>
+      <li>Desenvolvimento de Sistemas</li>
+      <li>Enfermagem</li>
+      <li>Estética</li>
+      <li>Radiologia</li>
+      <li>Marketing</li>
+      <li>Administração</li>
+      <li>Segurança do Trabalho</li>
+    </ul>
+    <div class="cta">
+      <button id="btn-register-hero">Cadastrar-se</button>
+      <button id="btn-login-hero">Entrar</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- imagem hero: static/images/hero.jpg (1600x700) -->
+    <img src="/static/images/hero.jpg" alt="Campus"/>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="card">Alunos: {{ counts.students }}</div>
+  <div class="card">Professores: {{ counts.professors }}</div>
+  <div class="card">Cursos: {{ counts.courses }}</div>
+</section>
+
+<section class="comments-preview">
+  <h3>Últimos comentários</h3>
+  {% for c in comments %}
+    <div class="comment">{{ c.text[:120] }}{% if c.text|length>120 %}...{% endif %}</div>
+  {% endfor %}
+</section>
+
+<footer class="site-footer">
+  <p>© Instituto Exemplo — Formação para o futuro</p>
+</footer>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Professor {{ user.name }}</h2>
+<p>Curso: {{ prof.course }}</p>
+<h3>Alunos do seu curso</h3>
+<ul>
+  {% for s in students %}
+    <li>{{ s.matricula }} — {{ s.user.name if s.user else '---' }}</li>
+  {% else %}
+    <li>Nenhum aluno encontrado</li>
+  {% endfor %}
+</ul>
+<a href="/teacher/create_test">Criar prova</a>
+<h3>Provas criadas</h3>
+<ul>
+  {% for t in tests %}
+    <li>{{ t.title }} — <a href="/test/{{ t.id }}">Abrir</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

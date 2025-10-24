@@ -1,0 +1,23 @@
+<!-- Modal (oculto por padrão). Usado para cadastro e login via JS -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button id="close-modal" class="modal-close">×</button>
+    <div id="modal-body">
+      <!-- O conteúdo será alternado via JS (register/login) -->
+    </div>
+  </div>
+</div>
+
+<!-- feedback small popup -->
+<div id="feedback-popup" class="modal" aria-hidden="true">
+  <div class="modal-content small">
+    <button class="modal-close" data-target="#feedback-popup">×</button>
+    <h3>Avalie nosso site</h3>
+    <div class="fb-buttons">
+      <button id="fb-like">👍</button>
+      <button id="fb-dislike">👎</button>
+    </div>
+    <textarea id="fb-comment" placeholder="Comentário..."></textarea>
+    <button id="fb-submit">Enviar</button>
+  </div>
+</div>

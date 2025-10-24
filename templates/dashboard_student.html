@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Bem-vindo, {{ user.name }}</h2>
+<div class="profile">
+  <p>Matrícula: {{ student.matricula }}</p>
+  <p>Curso: {{ student.course }}</p>
+  <p>Data de nascimento: {{ user.dob }}</p>
+</div>
+<h3>Provas disponíveis</h3>
+<ul>
+  {% for t in tests %}
+    <li><a href="/test/{{ t.id }}">{{ t.title }} — {{ t.subject }}</a></li>
+  {% else %}
+    <li>Nenhuma prova disponível</li>
+  {% endfor %}
+</ul>
+{% endblock %}

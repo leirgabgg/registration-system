@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Criar Prova (Professor)</h2>
+<form id="create-test-form">
+  <label>Assunto: <input type="text" name="subject" required></label>
+  <label>IA: 
+    <select name="ai_engine">
+      <option value="groq">Groq</option>
+    </select>
+  </label>
+  <button type="submit">Gerar Prova (20 questões)</button>
+</form>
+<script>
+document.getElementById('create-test-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const payload = {subject: fd.get('subject'), ai_engine: fd.get('ai_engine')};
+  const res = await fetch('/teacher/create_test', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+  const data = await res.json();
+  if (data.status==='ok') alert('Prova criada!');
+});
+</script>
+{% endblock %}

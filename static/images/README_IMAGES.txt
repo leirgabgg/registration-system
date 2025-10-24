@@ -1,0 +1,1 @@
+Coloque aqui as imagens do site (hero.jpg 1600x700, cards 600x400, avatar 200x200).
