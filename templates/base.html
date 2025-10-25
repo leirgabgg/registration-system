@@ -14,9 +14,13 @@
       <li><a href="/comments">Comentários</a></li>
     </ul>
     <div class="nav-actions">
-      <button id="btn-register">Cadastrar</button>
-      <button id="btn-login">Login</button>
-    </div>
+  {% if 'user_id' in session %}
+    <li><a href="{{ url_for('logout') }}">Logoff</a></li>
+  {% else %}
+    <button id="btn-register">Cadastrar</button>
+    <button id="btn-login">Login</button>
+  {% endif %}
+  </div>
   </nav>
 
   <main>
